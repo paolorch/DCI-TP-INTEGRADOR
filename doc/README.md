@@ -1,67 +1,75 @@
-# Documentación técnica — AVR Pocket Programmer
+# Documentación técnica y evolución del diseño
 
-**Asignatura:** Diseño de Circuitos Impresos  
-**Institución:** Facultad de Ingeniería — Universidad de Buenos Aires (FIUBA)  
-**Docente:** Mg. Ing. Diego Brengi  
-**Alumno:** André Paolo Rojas Chacón  
-**Proyecto:** Programador USB ISP AVR  
-**Referencia:** SparkFun Pocket AVR Programmer v1.5
+**Proyecto:** AVR Pocket Programmer — Versión modificada  
+**Curso:** Diseño de Circuitos Impresos — FIUBA
 
-## 1. Descripción
+## 1. Objetivo de esta documentación
 
-Este directorio contiene la documentación técnica del Trabajo Práctico Integrador de Diseño de Circuitos Impresos.
+Este directorio registra las modificaciones realizadas al diseño de referencia SparkFun Pocket AVR Programmer, las decisiones técnicas adoptadas durante el desarrollo y las verificaciones correspondientes.
 
-El proyecto consiste en el rediseño y mejora del programador SparkFun Pocket AVR Programmer v1.5, utilizando KiCad y aplicando los criterios de diseño, fabricación, ensamblaje, retrabajo y verificación desarrollados durante la asignatura.
+El propósito es documentar la evolución del proyecto y demostrar la aplicación de los criterios de diseño de PCB estudiados durante la asignatura.
 
-## 2. Organización de la documentación
+La propuesta original y sus archivos de referencia se encuentran en [`propuesta/`](propuesta/).
+
+## 2. Modificaciones respecto al diseño original
+
+El esquemático fue rediseñado parcialmente en KiCad, conservando la función principal del programador AVR e incorporando las siguientes mejoras:
+
+| Modificación | Implementación | Justificación |
+|---|---|---|
+| Interfaz USB | Sustitución por USB-C | Actualización del conector y mejora de su disponibilidad comercial. |
+| Protección ESD | Incorporación del USBLC6-2SC6 | Protección de las líneas de datos USB frente a descargas electrostáticas. |
+| Alimentación de 3,3 V | Regulador AP2112K-3.3 | Incorporación de una fuente adicional para dispositivos objetivo compatibles. |
+| Adaptación de niveles | Buffer SN74AHC125 | Permitir señales de programación referenciadas a la tensión TVCC. |
+| Selección de alimentación | Jumper de selección | Selección de 5 V, 3,3 V o alimentación externa del dispositivo objetivo. |
+| Organización del esquemático | Reordenamiento de pines y conexiones | Mejorar la lectura y la identificación de los bloques funcionales. |
+| Diseño mecánico | Cuatro agujeros de montaje y tres fiduciales | Facilitar fijación, posicionamiento y procesos de ensamblaje. |
+
+Las modificaciones se documentarán con mayor detalle en `modificaciones.md`, diferenciando las implementaciones de las verificaciones pendientes.
+
+## 3. Documentación del proyecto
 
 | Archivo o directorio | Contenido |
 |---|---|
-| `propuesta/` | Propuesta aprobada, esquemático y fotografías del diseño de referencia. |
-| `modificaciones.md` | Registro de las modificaciones respecto al diseño original. |
-| `BOM.xlsx` | Lista de materiales con valores, fabricantes, números de parte, proveedores, huellas y hojas de datos. |
-| `checklist.ods` | Planilla de autorrevisión del diseño proporcionada por la cátedra. |
-| `criterios_pcb.md` | Decisiones técnicas de posicionamiento, ruteo, grillas, anchos, separaciones y vías. |
-| `fabricantes_pcb.xlsx` | Comparativa de capacidades de fabricación de PCB. |
+| [`propuesta/`](propuesta/) | Documentación del módulo original y propuesta aprobada. |
+| `modificaciones.md` | Descripción técnica detallada de las modificaciones realizadas. |
+| `BOM.xlsx` | Lista de materiales con fabricantes, MPN, códigos de proveedores, huellas y datasheets. |
+| `checklist.ods` | Autorrevisión del esquemático y PCB según la planilla proporcionada por el docente. |
+| `criterios_pcb.md` | Justificación de reglas de diseño, posicionamiento, ruteo y verificación. |
+| `fabricantes_pcb.xlsx` | Comparación de capacidades de fabricación y restricciones aplicadas. |
 
-## 3. Modificaciones principales
+Los documentos se incorporarán y actualizarán progresivamente durante el desarrollo.
 
-El diseño incorpora las siguientes mejoras respecto a la referencia original:
+## 4. Criterios de diseño y verificación
 
-- Conector USB-C.
-- Protección ESD mediante USBLC6-2SC6.
-- Regulador de alimentación de 3,3 V.
-- Buffer 74AHC125 para adaptación de niveles lógicos.
-- Selector de tensión del dispositivo objetivo.
-- Reorganización del esquemático y actualización de componentes comerciales.
-- Incorporación de agujeros de montaje y fiduciales.
+La nueva PCB se desarrolla en KiCad con especial atención a:
 
-## 4. Criterios técnicos
+- **Fabricabilidad:** elección de reglas de diseño compatibles con los proveedores evaluados y márgenes superiores a los límites mínimos cuando sea posible.
+- **Posicionamiento:** agrupación por bloques funcionales, reducción de recorridos y accesibilidad de conectores.
+- **Ensamblaje y retrabajo:** preferencia por componentes 0805 o mayores y espacios adecuados para manipulación y sustitución.
+- **Ruteo:** dimensionamiento de pistas según corriente, separación entre redes y continuidad de los caminos de retorno.
+- **Robustez:** fijaciones mecánicas, fiduciales y protección de las interfaces.
+- **Verificación:** comprobaciones ERC y DRC, inspección tridimensional y autorrevisión documentada.
 
-El diseño de la PCB se desarrolla considerando los contenidos de la asignatura y las recomendaciones IPC correspondientes.
+Los criterios aplicados se basan en los contenidos del curso y en las recomendaciones IPC pertinentes. Los parámetros concretos y su justificación se registrarán en `criterios_pcb.md`.
 
-Se priorizan:
+## 5. Registro de evolución
 
-- Dimensiones y separaciones justificadas.
-- Posicionamiento funcional de los componentes.
-- Facilidad de ensamblaje, inspección y retrabajo.
-- Robustez mecánica.
-- Reducción de recorridos eléctricos innecesarios.
-- Planos de referencia y retornos de corriente adecuados.
-- Verificación ERC y DRC.
-- Documentación de las decisiones técnicas.
+| Etapa | Estado |
+|---|---|
+| Selección y aprobación del proyecto | Completada |
+| Rediseño y exposición del esquemático | Completada |
+| Incorporación de mejoras eléctricas | Implementadas en el esquemático; validación funcional pendiente |
+| Asignación de huellas | Completada inicialmente; validación comercial pendiente |
+| Identificación de componentes y BOM | En revisión |
+| Posicionamiento y ruteo del PCB | En desarrollo |
+| DRC, vista 3D y checklist final | Pendientes |
 
-## 5. Seguimiento y verificaciones
+Los cambios realizados se registrarán mediante commits en GitHub para conservar la trazabilidad del desarrollo.
 
-La documentación se actualizará progresivamente mediante commits en GitHub, reflejando las mejoras, correcciones y verificaciones efectivamente realizadas.
+## 6. Referencia del proyecto
 
-Los archivos del diseño electrónico y de la placa PCB se encuentran en el directorio `pcb/` del repositorio.
-
-## 6. Referencias
-
-Diseño original:  
+**Diseño de referencia:** SparkFun Pocket AVR Programmer
 https://github.com/sparkfun/Pocket_AVR_Programmer
 
-La documentación del proyecto reconoce la autoría del diseño de referencia y respetará sus condiciones de licencia.
-
-La implementación y las modificaciones propias se documentan como parte del trabajo académico.
+El proyecto reconoce la autoría del diseño original. Las modificaciones propias se documentan como parte del Trabajo Práctico Integrador.
