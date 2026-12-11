@@ -1,9 +1,9 @@
-## Archivos Kicad ##
+# Diseño PCB
 
-En este directorio debería ir:
+Esta carpeta contiene los archivos fuente del proyecto desarrollado en KiCad 10.0.8:
 
-* Archivos de proyecto.
-* Esquemático.
-* PCB.
-* Modelos  3D (subcarpeta)
-* Bibliotecas de símbolos y huellas externas (si son necesarios y preferentemente en subcarpetas).
+- `.kicad_pro`: configuración del proyecto y reglas de diseño.
+- `.kicad_sch`: esquemático.
+- `.kicad_pcb`: diseño del circuito impreso.
+
+La documentación técnica y el checklist de diseño se encuentran en [doc](../doc/).
