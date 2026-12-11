@@ -9977,7 +9977,7 @@
 		(property "Reference" "H2"
 			(at 0 2.7 0)
 			(layer "F.SilkS")
-			(uuid "7a139444-e30a-4ff3-9ef0-34539a9445a5")
+			(uuid "0a2eea33-eab3-41be-ac8f-5434f5e30c45")
 			(effects
 				(font
 					(size 1 1)
@@ -9988,7 +9988,7 @@
 		(property "Value" "MountingHole"
 			(at 0 3.25 0)
 			(layer "F.Fab")
-			(uuid "35d7027f-ce61-41d2-80a7-2023f86b1a64")
+			(uuid "844ead06-05cb-4aa4-9804-94aad1e8f3f4")
 			(effects
 				(font
 					(size 0.7 0.7)
@@ -10000,7 +10000,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "6fee431d-d711-4992-bb96-ff8900e4c7cd")
+			(uuid "5a923bc8-f1bd-4ce3-9dc2-1bcf07bd32f1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10011,7 +10011,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "eab1d049-e09f-4ea7-95e9-7572eb07f5de")
+			(uuid "ad0ec121-51cb-4894-9e8e-785855d85160")
 			(effects
 				(font
 					(size 1.27 1.27)
